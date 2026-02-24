@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        .font {
+            font-family: "Geist", sans-serif;
+        }
+    </style>
+
+</head>
+
+<body class="font">
+
+    
+    <header class="w-[92%] sm:w-[85%] lg:w-[80%] mx-auto pt-6 sm:pt-8">
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold">Job Application Tracker</h1>
+
+        <!-- Dashboard Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 mt-4 sm:mt-5">
+            <div class="p-4 sm:p-5 shadow rounded-lg">
+                <p class="text-base sm:text-[22px]">Total</p>
+                <p id="total" class="text-xl sm:text-[25px] font-bold">0</p>
+            </div>
+            <div class="p-4 sm:p-5 shadow rounded-lg">
+                <p class="text-base sm:text-[22px]">Interview</p>
+                <p id="interview-count" class="text-[#10B981] text-xl sm:text-[25px] font-bold">0</p>
+            </div>
+            <div class="p-4 sm:p-5 shadow rounded-lg">
+                <p class="text-base sm:text-[22px]">Rejected</p>
+                <p id="rejected-count" class="text-[#EF4444] text-xl sm:text-[25px] font-bold">0</p>
+            </div>
+        </div>
+    </header>
+
+    <hr class="my-6 sm:my-8 text-[#E6E7E9]">
+
+   
+    <main class="w-[92%] sm:w-[85%] lg:w-[80%] mx-auto pb-10">
+
+    <!-- Filter Buttons -->
+        <div class="mb-4 sm:mb-6 flex flex-wrap gap-2 sm:gap-0">
+            <button class="px-3 py-2 bg-[#3B82F6] text-white text-[12px] font-medium shadow sm:mx-2 rounded-lg"
+                onclick="toogleStyle('all-filter-btn')" id="all-filter-btn">All</button>
+            <button
+                class="interview-btn px-3 py-2 text-[12px] font-medium text-[#64748B] shadow sm:mx-2 rounded-lg"
+                onclick="toogleStyle('interview-filter-btn')" id="interview-filter-btn">Interview</button>
+            <button
+                class="rejected-btn px-3 py-2 text-[12px] font-medium text-[#64748B] shadow sm:mx-2 rounded-lg"
+                onclick="toogleStyle('rejected-filter-btn')" id="rejected-filter-btn">Rejected</button>
+        </div>
+
+        <!-- Jobs Header -->
+        <div class="my-4 sm:my-6">
+            <div class="flex justify-between items-center">
+                <p class="font-bold text-lg sm:text-[22px]">Available Jobs</p>
+                <p class="text-[#64748B] font-semibold text-sm sm:text-base">
+                    <span id="job-count">0</span> Jobs
+                </p>
+            </div>
+        </div>
+
+        <!-- Interview / Rejected Section -->
+        <section id="interview-section" class="hidden"></section>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden flex-col items-center justify-center py-12 sm:py-20 px-4">
+            <img src='./jobs.png' alt="No jobs found"
+                class="w-40 h-40 sm:w-64 sm:h-64 mb-4 sm:mb-6 opacity-80">
+            <p id="empty-title" class="text-xl sm:text-2xl font-semibold text-[#334155] mb-2 text-center">
+                No Jobs Found
+            </p>
+        </div>
+
+        <!-- All Cards -->
+        <section id="allCards">  
+            
+        
+</body>
+
+</html>
